@@ -1,173 +1,428 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Bertrand Stivalet | CISO, MKS PAMP | CISSP</title>
+  <meta name="description" content="Bertrand Stivalet, Chief Information Security Officer at MKS PAMP in Geneva. 15+ years in cybersecurity: CISO, penetration tester and security researcher (NIST, ICRC, Hublot). CISSP.">
+  <meta name="author" content="Bertrand Stivalet">
+  <meta name="theme-color" content="#05080a">
+  <link rel="canonical" href="https://stivalet.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
 
-  <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <meta name="description" content="Bertrand STIVALET | CISO | CISSP">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Bertrand Stivalet | Chief Information Security Officer">
+  <meta property="og:description" content="CISO at MKS PAMP, Geneva. Think like an attacker. Lead like an executive. Defend through people.">
+  <meta property="og:url" content="https://stivalet.github.io/">
+  <meta property="og:image" content="https://stivalet.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" type="text/css" media="screen" href="stylesheets/stylesheet.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Bertrand Stivalet",
+    "jobTitle": "Chief Information Security Officer",
+    "worksFor": { "@type": "Organization", "name": "MKS PAMP" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Geneva", "addressCountry": "CH" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "TELECOM Nancy, University of Lorraine" },
+    "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "CISSP" },
+    "url": "https://stivalet.github.io/",
+    "sameAs": [
+      "https://www.linkedin.com/in/bertrandstivalet/",
+      "https://github.com/stivalet",
+      "https://scholar.google.com/citations?user=1B9si5MAAAAJ&hl=en",
+      "https://www.researchgate.net/profile/Bertrand_Stivalet"
+    ]
+  }
+  </script>
+  <script src="assets/js/boot.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
 
-    <title>Bertrand STIVALET | CISO | CISSP</title>
-  </head>
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Bertrand Stivalet, back to top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="hex" d="M24 2.5 42.6 13.2v21.6L24 45.5 5.4 34.8V13.2Z"/>
+        <text x="24" y="30" text-anchor="middle">BS</text>
+      </svg>
+      <span class="brand-text">stivalet<span class="accent">.sec</span></span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <ul id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#recognition">Recognition</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a class="nav-cta" href="#contact">Connect</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <body>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="matrix" aria-hidden="true"></canvas>
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="status"><span class="dot"></span> Chief Information Security Officer · Geneva, Switzerland</p>
+          <h1 id="hero-title" class="hero-name">
+            <span class="scramble" data-text="Bertrand">Bertrand</span>
+            <span class="scramble accent-grad" data-text="Stivalet">Stivalet</span>
+          </h1>
+          <p class="hero-role">CISO at <strong>MKS PAMP</strong> <span class="sep">/</span> <span class="badge">CISSP</span></p>
+          <p class="hero-tagline">
+            Think like an attacker.<br>
+            Lead like an executive.<br>
+            <span class="hl">Defend through people.</span>
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/bertrandstivalet/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4V15.9c0-1.16-.02-2.66-1.62-2.66-1.62 0-1.87 1.27-1.87 2.58v4.93h-4V9.75Z"/></svg>
+              Connect on LinkedIn
+            </a>
+            <a class="btn btn-ghost" href="#experience">View track record <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
 
-    <!-- HEADER -->
-    <div id="header_wrap" class="outer">
-        <header class="inner">
-          <a id="forkme_banner" href="https://github.com/stivalet">View on GitHub</a>
+        <div class="terminal" role="region" aria-label="Interactive terminal. Type help for commands.">
+          <div class="term-bar">
+            <span class="tb r"></span><span class="tb y"></span><span class="tb g"></span>
+            <span class="term-title">bertrand@geneva: ~</span>
+          </div>
+          <div class="term-body" tabindex="0">
+            <pre class="term-out" aria-live="polite"></pre>
+            <form class="term-form" autocomplete="off" hidden>
+              <label for="term-input" class="prompt">$</label>
+              <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+            </form>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#numbers" aria-label="Scroll to content"><span></span></a>
+    </section>
 
-          <h1 id="project_title">Bertrand STIVALET</h1>
-          <h2 id="project_tagline">Chief Information Security Officer (CISO)</h2>
+    <!-- ============ NUMBERS ============ -->
+    <section class="numbers" id="numbers" aria-label="Key numbers">
+      <div class="wrap stats">
+        <div class="stat reveal"><span class="stat-num" data-count="15" data-suffix="+">15+</span><span class="stat-label">years in cybersecurity</span></div>
+        <div class="stat reveal"><span class="stat-num" data-count="5">5</span><span class="stat-label">organisations protected</span></div>
+        <div class="stat reveal"><span class="stat-num" data-count="7">7</span><span class="stat-label">publications</span></div>
+        <div class="stat reveal"><span class="stat-num" data-count="3">3</span><span class="stat-label">Halls of Fame</span></div>
+        <div class="stat reveal"><span class="stat-num" data-count="1">1</span><span class="stat-label">IEEE Best Paper Award</span></div>
+      </div>
+    </section>
 
-        </header>
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="kicker reveal">01 <span>// about</span></p>
+        <h2 id="about-title" class="reveal">Security that lets the business <span class="accent-grad">move faster</span>, more safely.</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="lead">I'm a CISO with more than 15 years in cybersecurity, and I've spent much of that time driving cyber transformation. I align security with business goals, help executives make informed decisions, and build programmes that let the company grow faster and more safely.</p>
+            <p>I bring proven ethical hacking and offensive expertise as a penetration tester and security researcher, recognised in several Halls of Fame for responsible disclosure. I use it to strengthen the cyber defences of the organisations I protect: I think like an attacker so I can reduce exposure, shrink the attack surface, and make sure the organisation is ready when attackers strike.</p>
+          </div>
+          <blockquote class="quote reveal">
+            <p>Firewalls don't stop breaches;<br><span class="accent-grad">people do.</span></p>
+            <footer>In my experience, people make more of a difference than technology. I build security cultures where awareness runs from the board to the front line.</footer>
+          </blockquote>
+        </div>
+
+        <div class="pillars">
+          <article class="card pillar reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/></svg></div>
+            <h3>Business-aligned security</h3>
+            <p>Cyber transformation programmes tied to business goals, and clear risk insight that helps executives and boards decide.</p>
+          </article>
+          <article class="card pillar reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></div>
+            <h3>Offensive mindset</h3>
+            <p>A former pentester and security researcher who reasons like an adversary to reduce exposure and harden what matters most.</p>
+          </article>
+          <article class="card pillar reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg></div>
+            <h3>People-first culture</h3>
+            <p>Security awareness from the board to the front line, so that security strengthens the business rather than slowing it down.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <p class="kicker reveal">02 <span>// experience</span></p>
+        <h2 id="exp-title" class="reveal">From research lab to <span class="accent-grad">boardroom</span>.</h2>
+        <ol class="timeline">
+          <li class="tl-item current reveal">
+            <div class="tl-node" aria-hidden="true"></div>
+            <article class="card tl-card">
+              <header>
+                <p class="tl-date">Sep 2026 – Present <span class="live">Active</span></p>
+                <h3>Chief Information Security Officer</h3>
+                <p class="tl-org">MKS PAMP <span>· Geneva, Switzerland</span></p>
+              </header>
+              <p>Leading information security for a global precious-metals group: security strategy, governance, risk and cyber resilience, aligned with the business and its growth.</p>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-node" aria-hidden="true"></div>
+            <article class="card tl-card">
+              <header>
+                <p class="tl-date">Oct 2023 – Aug 2026 <span class="dur">2 yrs 11 mos</span></p>
+                <h3>Chief Information Security Officer</h3>
+                <p class="tl-org">Hublot <span>(LVMH Group) · Nyon, Switzerland</span></p>
+              </header>
+              <p>Led the information security function of a luxury Swiss watchmaker, driving cyber transformation and combining strategic vision with hands-on expertise to strengthen its digital defences.</p>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-node" aria-hidden="true"></div>
+            <article class="card tl-card">
+              <header>
+                <p class="tl-date">Jul 2018 – Sep 2023 <span class="dur">5 yrs 3 mos</span></p>
+                <h3>ICT Security Expert</h3>
+                <p class="tl-org">International Committee of the Red Cross <span>· Geneva, Switzerland</span></p>
+              </header>
+              <p>Protected critical humanitarian operations against evolving cyber threats: built cyber-defence capabilities, ran risk assessments and implemented security frameworks for sensitive information in high-stakes environments.</p>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-node" aria-hidden="true"></div>
+            <article class="card tl-card">
+              <header>
+                <p class="tl-date">Jun 2016 – Jun 2018 <span class="dur">2 yrs 1 mo</span></p>
+                <h3>Security Engineer / Pentester</h3>
+                <p class="tl-org">immunIT <span>· Nyon, Switzerland</span></p>
+              </header>
+              <p>Offensive security engagements: exploiting vulnerabilities and applying attacker methodologies to help clients anticipate and mitigate risk.</p>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-node" aria-hidden="true"></div>
+            <article class="card tl-card">
+              <header>
+                <p class="tl-date">May 2011 – May 2016 <span class="dur">5 yrs 1 mo</span></p>
+                <h3>Security Engineer / Researcher</h3>
+                <p class="tl-org">National Institute of Standards and Technology <span>· Gaithersburg, MD, USA</span></p>
+              </header>
+              <p>Research on static application security testing (SAST) within the SAMATE project: large-scale vulnerability test-suite generation and the Static Analysis Tool Exposition (SATE).</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ RECOGNITION ============ -->
+    <section class="section" id="recognition" aria-labelledby="rec-title">
+      <div class="wrap">
+        <p class="kicker reveal">03 <span>// recognition</span></p>
+        <h2 id="rec-title" class="reveal">Recognised by peers <span class="accent-grad">and</span> by the targets.</h2>
+        <div class="rec-grid">
+          <article class="card award reveal">
+            <div class="award-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>
+            </div>
+            <p class="tag">Best Paper Award · April 2016</p>
+            <h3>IEEE ICST 2016, Tool Demo Track</h3>
+            <p>“Large Scale Generation of Complex and Faulty PHP Test Cases”, with Elizabeth Fong, at the IEEE International Conference on Software Testing, Verification and Validation, Chicago.</p>
+            <a class="link" href="ICST2016.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <div class="hof">
+            <p class="hof-title reveal">Responsible disclosure: Halls of Fame</p>
+            <a class="card hof-item reveal" href="https://unite.un.org/content/hall-fame" target="_blank" rel="noopener">
+              <span class="hof-org">United Nations</span>
+              <span class="hof-desc">UN Information Security Hall of Fame</span>
+              <span class="hof-date">May 2021</span>
+            </a>
+            <a class="card hof-item reveal" href="https://www.unwomen.org/en/about-the-website/information-security/reporting-a-cyber-security-issue" target="_blank" rel="noopener">
+              <span class="hof-org">UN Women</span>
+              <span class="hof-desc">UN Women Information Security Hall of Fame</span>
+              <span class="hof-date">May 2021</span>
+            </a>
+            <a class="card hof-item reveal" href="https://www.ebu.ch/about/contact-us/vulnerability-disclosure" target="_blank" rel="noopener">
+              <span class="hof-org">European Broadcasting Union</span>
+              <span class="hof-desc">Responsible Vulnerability Disclosure Programme</span>
+              <span class="hof-date">May 2021</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section class="section" id="research" aria-labelledby="res-title">
+      <div class="wrap">
+        <p class="kicker reveal">04 <span>// research</span></p>
+        <h2 id="res-title" class="reveal">Publications <span class="accent-grad">&amp;</span> talks.</h2>
+
+        <div class="filters reveal" role="group" aria-label="Filter research">
+          <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="paper" aria-pressed="false">Papers</button>
+          <button class="chip" data-filter="talk" aria-pressed="false">Talks</button>
+        </div>
+
+        <ul class="pubs">
+          <li class="pub reveal" data-type="paper">
+            <span class="pub-year">2023</span>
+            <div class="pub-body">
+              <h3><a href="NIST.IR.8493.pdf">Vulnerability Test Suite Generator (VTSG) Version 3</a></h3>
+              <p class="authors">Paul E. Black, William Mentzer, Elizabeth Fong, <b>Bertrand Stivalet</b></p>
+              <p class="venue">NIST Interagency/Internal Report (NISTIR 8493) · October 2023</p>
+            </div>
+            <span class="pub-type">Paper</span>
+          </li>
+          <li class="pub reveal" data-type="paper">
+            <span class="pub-year">2022</span>
+            <div class="pub-body">
+              <h3><a href="icrc_digitalizing_the_rcrc_emblem.pdf">Digitalizing the Red Cross, Red Crescent and Red Crystal Emblems</a></h3>
+              <p class="authors">Tilman Rodenhäuser, Mauro Vignati, Larry Maybee, Hollie Johnston</p>
+              <p class="venue">International Committee of the Red Cross · November 2022</p>
+            </div>
+            <span class="pub-type">Paper</span>
+          </li>
+          <li class="pub reveal" data-type="paper">
+            <span class="pub-year">2018</span>
+            <div class="pub-body">
+              <h3><a href="NIST.SP.500-326.pdf">SATE V Report: Ten Years of Static Analysis Tool Expositions</a></h3>
+              <p class="authors">Aurelien M. Delaitre, <b>Bertrand C. Stivalet</b>, Paul E. Black, Vadim Okun, Terry S. Cohen, Athos Ribeiro</p>
+              <p class="venue">NIST Special Publication 500-326 · October 2018</p>
+            </div>
+            <span class="pub-type">Paper</span>
+          </li>
+          <li class="pub featured reveal" data-type="paper">
+            <span class="pub-year">2016</span>
+            <div class="pub-body">
+              <h3><a href="ICST2016.pdf">Large Scale Generation of Complex and Faulty PHP Test Cases</a></h3>
+              <p class="authors"><b>Bertrand Stivalet</b>, Elizabeth Fong</p>
+              <p class="venue">IEEE ICST'16, Chicago, IL · April 2016 · <span class="star">★ Best Paper Award, Tool Demo Track</span></p>
+            </div>
+            <span class="pub-type">Paper</span>
+          </li>
+          <li class="pub reveal" data-type="talk">
+            <span class="pub-year">2016</span>
+            <div class="pub-body">
+              <h3><a href="ICST2016_slides.pdf">Large Scale Generation of Complex and Faulty PHP Test Cases</a></h3>
+              <p class="venue">IEEE ICST'16, Chicago, IL · April 2016</p>
+            </div>
+            <span class="pub-type">Talk</span>
+          </li>
+          <li class="pub reveal" data-type="paper">
+            <span class="pub-year">2015</span>
+            <div class="pub-body">
+              <h3><a href="https://samate.nist.gov/docs/Evaluating_Bug_Finders_COUFLESS_2015.pdf" target="_blank" rel="noopener">Evaluating Bug Finders: Test and Measurement of Static Code Analyzers</a></h3>
+              <p class="authors">Aurelien Delaitre, <b>Bertrand Stivalet</b>, Elizabeth Fong, Vadim Okun</p>
+              <p class="venue">COUFLESS'15, Firenze, Italy · May 2015</p>
+            </div>
+            <span class="pub-type">Paper</span>
+          </li>
+          <li class="pub reveal" data-type="talk">
+            <span class="pub-year">2015</span>
+            <div class="pub-body">
+              <h3><a href="COUFLESS2015_Delaitre_Stivalet.pdf">Evaluating Bug Finders: Test and Measurement of Static Code Analyzers</a></h3>
+              <p class="venue">COUFLESS'15, Firenze, Italy · May 2015</p>
+            </div>
+            <span class="pub-type">Talk</span>
+          </li>
+          <li class="pub reveal" data-type="talk">
+            <span class="pub-year">2014</span>
+            <div class="pub-body">
+              <h3><a href="https://samate.nist.gov/docs/SATE5/SATE%20V%2011%20CVE%20Stivalet.pdf" target="_blank" rel="noopener">CVE-Selected Analysis Results</a></h3>
+              <p class="venue">Static Analysis Tool Exposition (SATE) V Workshop, Gaithersburg, MD · March 2014</p>
+            </div>
+            <span class="pub-type">Talk</span>
+          </li>
+          <li class="pub reveal" data-type="paper">
+            <span class="pub-year">2013</span>
+            <div class="pub-body">
+              <h3><a href="https://isg.nist.gov/deepzoomweb/resources/csmet/pages/image_stitching_acceleration/downloads/ICPP-14-paper-v6.pdf" target="_blank" rel="noopener">A Hybrid CPU-GPU System for Stitching of Large Scale Optical Microscopy Images</a></h3>
+              <p class="authors">Walid Keyrouz, <b>Bertrand Stivalet</b>, Timothy Blattner, Shujia Zhou, Joe Chalfoun, Mary Brady</p>
+              <p class="venue">GPU Technology Conference 2013, San Jose, CA · March 2013</p>
+            </div>
+            <span class="pub-type">Paper</span>
+          </li>
+          <li class="pub reveal" data-type="paper">
+            <span class="pub-year">2011</span>
+            <div class="pub-body">
+              <h3><a href="https://www.nist.gov/publications/search?k=stivalet" target="_blank" rel="noopener">Initiating Mobile Software Development: Lessons Learned From a 12-Month Project</a></h3>
+              <p class="authors">Frederic de Vaulx, Paul Khouri Saba, Marcus Newrock, <b>Bertrand Stivalet</b></p>
+              <p class="venue">NIST Interagency/Internal Report (NISTIR) · 2011</p>
+            </div>
+            <span class="pub-type">Paper</span>
+          </li>
+        </ul>
+        <p class="more reveal">More on <a href="https://scholar.google.com/citations?user=1B9si5MAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://www.researchgate.net/profile/Bertrand_Stivalet" target="_blank" rel="noopener">ResearchGate</a> and the <a href="https://www.nist.gov/publications/search?k=stivalet" target="_blank" rel="noopener">NIST publication portal</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education" aria-labelledby="edu-title">
+      <div class="wrap">
+        <p class="kicker reveal">05 <span>// education &amp; credentials</span></p>
+        <h2 id="edu-title" class="reveal">Foundations.</h2>
+        <div class="edu-grid">
+          <article class="card edu reveal">
+            <p class="tag">2011</p>
+            <h3>Master's degree in Computer Science</h3>
+            <p class="tl-org">TELECOM Nancy <span>· University of Lorraine, France</span></p>
+            <p>Engineering degree with a minor in networking and security.</p>
+          </article>
+          <article class="card edu cert reveal">
+            <p class="tag">Certification</p>
+            <h3>CISSP</h3>
+            <p class="tl-org">Certified Information Systems Security Professional <span>· ISC2</span></p>
+            <p>The global benchmark for security leadership across all eight CISSP domains.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card card reveal">
+          <p class="kicker">06 <span>// connect</span></p>
+          <h2 id="contact-title">Let's talk <span class="accent-grad">security leadership</span>.</h2>
+          <p>Board-level cyber strategy, building security cultures, or comparing notes on offensive research: the best way to reach me is LinkedIn.</p>
+          <div class="hero-cta center">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/bertrandstivalet/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4V15.9c0-1.16-.02-2.66-1.62-2.66-1.62 0-1.87 1.27-1.87 2.58v4.93h-4V9.75Z"/></svg>
+              Message me on LinkedIn
+            </a>
+            <a class="btn btn-ghost" href="Reference_Bertrand_Stivalet.pdf">Reference letter (PDF)</a>
+          </div>
+          <ul class="socials">
+            <li><a href="https://github.com/stivalet" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://scholar.google.com/citations?user=1B9si5MAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://www.researchgate.net/profile/Bertrand_Stivalet" target="_blank" rel="noopener">ResearchGate</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span class="year">2026</span> Bertrand Stivalet</p>
+      <p class="privacy"><span class="dot"></span> No cookies · No trackers · No third-party requests</p>
     </div>
-
-    <!-- MAIN CONTENT -->
-    <div id="main_content_wrap" class="outer">
-      <section id="main_content" class="inner">
-        <h2>
-<a id="about-me" class="anchor" href="#about-me" aria-hidden="true"><span class="octicon octicon-link"></span></a>About me</h2>
-
-<p>
-As the Chief Information Security Officer (CISO) at <a href="https://www.hublot.com">Hublot</a> (LVMH Group), I bring a robust blend of strategic vision and hands-on expertise 
-to fortify our digital defenses. With a career spanning over 13 years in the cybersecurity domain, my journey is marked by significant contributions to both public and private sectors.
-<br>
-Before joining Hublot, I dedicated five years to the <a href="https://www.icrc.org">International Committee of the Red Cross</a> (ICRC) as an ICT Security Expert, 
-where I was instrumental in safeguarding critical humanitarian operations against evolving cyber threats. My role involved building cyber defense capabilties, 
-conducting risk assessments, and implementing robust security frameworks that protected sensitive information in high-stakes environments.
-<br>
-Prior to my tenure at the ICRC, I honed my offensive security skills as a penetration tester for two years at <a href="https://www.immunit.ch">immunIT</a>. 
-This experience equipped me with a deep understanding of exploiting vulnerabilities and the methodologies attackers employ, enabling me to anticipate and mitigate risks effectively.
-<br>
-I began my career at the <a href="https://www.nist.gov">National Institute of Standards and Technology</a> (NIST) as a Security Researcher, where I spent five years contributing to foundational research that 
-underpins modern cybersecurity standards and practices. My work at NIST involved conducting cutting-edge research and collaborating with industry experts to advance the field 
-of static application security testing (SAST).  
-</p>
-
-</p>
-
-<h3>
-<a id="website" class="anchor" href="#website" aria-hidden="true"><span class="octicon octicon-link"></span></a>Websites</h3>
-<ul>
-<li>LinkedIn <a href="https://www.linkedin.com/in/bertrandstivalet">https://www.linkedin.com/in/bertrandstivalet</a></li>
-<li>Github <a href="https://github.com/stivalet">https://github.com/stivalet</a></li>
-<li>NIST publications <a href="https://www.nist.gov/publications/search?k=stivalet">http://www.nist.gov/publication-portal.cfm</a></li>
-<li>Research Gate <a href="https://www.researchgate.net/profile/Bertrand_Stivalet">https://www.researchgate.net/profile/Bertrand_Stivalet</a></li>
-<li>Google Scholar <a href="https://scholar.google.com/citations?user=1B9si5MAAAAJ&hl=en">https://scholar.google.com/</a></li>
-</ul>
-
-<!-- DISPLAY CV
-<p> Please find below my resume. You can download it <a href="bertrand_stivalet.pdf">here</a>.</p>
-<embed src="bertrand_stivalet.pdf" width="100%" height="700" type='application/pdf'>
--->
-
-<h2>
-<a id="research" class="anchor" href="#research" aria-hidden="true"><span class="octicon octicon-link"></span></a>Research & Publication</h2>
-
-<h3>
-<a id="awards" class="anchor" href="#awards" aria-hidden="true"><span class="octicon octicon-link"></span></a>Responsible Vulnerability Disclosure</h3>
-
-<ul>
-<li><p><strong>UN Women</strong>, May 2021<br>
-<a href="https://www.unwomen.org/en/about-the-website/information-security/reporting-a-cyber-security-issue">UN Women Information Security Hall of Fame</a> </p></li>
-<li><p><strong>European Broadcasting Union</strong>, May 2021<br>
-<a href="https://www.ebu.ch/about/contact-us/vulnerability-disclosure">EBU's Responsible Vulnerability Disclosure Program</a> </p></li>
-<li><p><strong>United Nations </strong>, May 2021<br>
-<a href="https://unite.un.org/content/hall-fame">UN Information Security Hall of Fame</a> </p></li>
-</ul>      
-      
-<h3>
-<a id="awards" class="anchor" href="#awards" aria-hidden="true"><span class="octicon octicon-link"></span></a>Awards</h3>
-
-<ul>
-<li><p><strong>Best Paper Award - 
-IEEE International Conference on  Software Testing, Verification and Validation (ICST) 2016</strong>, April 2016<br>
-Large Scale Generation of Complex and Faulty PHP Test Cases<br>
-<em>Bertrand Stivalet,Elizabeth Fong</em>  </p></li>
-</ul>      
-      
-<h3>
-<a id="papers" class="anchor" href="#papers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Papers</h3>
-
-<ul>
-<li>
-<strong><a href="NIST.IR.8493.pdf">Vulnerability Test Suite Generator (VTSG) Version 3</a></strong>, October 2023<br>
-Paul E. Black, William Mentzer, Elizabeth Fong, Bertrand Stivalet<br>
-<em>NIST Interagency/Internal Report (NISTIR)</em> </p>
-</li>
-<li>
-<strong><a href="icrc_digitalizing_the_rcrc_emblem.pdf">Digitalizing The Red Cross, Red Crescent And Red Crystal Emblems</a></strong>, November 2022<br>
-Tilman Rodenhäuser, Mauro Vignati, Larry Maybee, Hollie Johnston<br> </p>
-</li>
-<li>
-<strong><a href="NIST.SP.500-326.pdf">SATE V Report: Ten Years of Static Analysis Tool Expositions</a></strong>, October 2018<br>
-Aurelien M. Delaitre, Bertrand C. Stivalet, Paul E. Black, Vadim Okun, Terry S. Cohen, Athos Ribeiro <br> </p>
-</li>
-<li>
-<strong><a href="ICST2016.pdf">Large Scale Generation of Complex and Faulty PHP Test Cases</a></strong>, April 2016<br>
-Bertrand Stivalet, Elizabeth Fong<br>
-<em>International Conference on Software Testing, Verification and Validation (ICST'16), Chicago, IL</em><br>
-<strong>*BEST PAPER AWARD for the ICST16 TOOL DEMO TRACK*</strong> </p>
-</li>
-<li>
-<a href="https://samate.nist.gov/docs/Evaluating_Bug_Finders_COUFLESS_2015.pdf"><strong>Evaluating Bug Finders - Test and Measurement of Static Code Analyzers</strong></a>, May 2015<br>
-Aurelien Delaitre, Bertrand Stivalet, Elizabeth Fong, Vadim Okun<br>
-<em>Complex faUlts and Failures in LargE Software Systems (COUFLESS'15), Firenze, Italy</em> </p>
-</li>
-<li>
-<a href="https://isg.nist.gov/deepzoomweb/resources/csmet/pages/image_stitching_acceleration/downloads/ICPP-14-paper-v6.pdf"><strong>A Hybrid CPU-GPU System for Stitching of Large Scale Optical Microscopy Images</strong></a>, March 2013<br>
-Walid Keyrouz, Bertrand Stivalet, Timothy Blattner, Shujia Zhou, Joe Chalfoun, Mary Brady<br> 
-<em>GPU Technology Conference 2013, San Jose, CA</em> </p>
-</li>
-<li>
-<a href="http://www.nist.gov/customcf/get_pdf.cfm?pub_id=910147"><strong>Initiating Mobile Software Development - Lessons Learned From a 12-Month Project</strong></a>, 2011<br>
-Frederic de Vaulx, Paul Khouri Saba, Marcus Newrock, Bertrand Stivalet<br>
-<em>NIST Interagency/Internal Report (NISTIR)</em> </p>
-</li>
-</ul>
-
-<h3>
-<a id="presentations" class="anchor" href="#presentations" aria-hidden="true"><span class="octicon octicon-link"></span></a>Presentations</h3>
-
-<ul>
-<li><p><a href="ICST2016_slides.pdf"><strong>Large Scale Generation of Complex and Faulty PHP Test Cases</strong></a>, April 2016<br>
-<em>International Conference on Software Testing, Verification and Validation (ICST'16), Chicago, IL</em>  </p></li>
-<li><p><a href="COUFLESS2015_Delaitre_Stivalet.pdf"><strong>Evaluating Bug Finders - Test and Measurement of Static Code Analyzers</strong></a>, May 2015<br>
-<em>Complex faUlts and Failures in LargE Software Systems (COUFLESS'15), Firenze, Italy</em>  </p></li>
-<li><p><a href="https://samate.nist.gov/docs/SATE5/SATE%20V%2011%20CVE%20Stivalet.pdf"><strong>CVE-Selected Analysis Results</strong></a>, March 2014<br>
-<em>Static Analysis Tool Exposition (SATE) V Workshop, Gaithersburg, MD, USA</em>  </p></li>
-</ul>
-
-<h2>
-<a id="contact" class="anchor" href="#contact" aria-hidden="true"><span class="octicon octicon-link"></span></a>Contact</h2>
-
-<ul>
-<li>Firstname . Lastname @gmail.com<br>
-</li>
-</ul>
-      </section>
-    </div>
-
-    <!-- FOOTER  -->
-    <div id="footer_wrap" class="outer">
-      <footer class="inner">
-        <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p>
-      </footer>
-    </div>
-
-              <script type="text/javascript">
-            var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-            document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-          </script>
-          <script type="text/javascript">
-            try {
-              var pageTracker = _gat._getTracker("UA-63411343-1");
-            pageTracker._trackPageview();
-            } catch(err) {}
-          </script>
-
-
-  </body>
+  </footer>
+</body>
 </html>
