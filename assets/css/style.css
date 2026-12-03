@@ -106,10 +106,13 @@ b, strong { font-weight: 600; color: #fff; }
   border-bottom-color: var(--line);
 }
 .brand { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-weight: 600; font-size: 15px; }
-.brand-mark { width: 38px; height: 38px; }
-.brand-mark .hex { fill: rgba(61, 255, 154, 0.06); stroke: var(--green); stroke-width: 1.6; transition: fill .3s; }
-.brand-mark text { font-family: var(--mono); font-weight: 700; font-size: 15px; fill: var(--green); letter-spacing: -0.5px; }
-.brand:hover .hex { fill: rgba(61, 255, 154, 0.18); }
+.brand-mark { width: 42px; height: 42px; }
+.brand-mark .tile { fill: rgba(61, 255, 154, 0.07); stroke: var(--green); stroke-width: 1.6; transition: fill .3s; }
+.brand-mark text { font-family: var(--mono); fill: var(--green); }
+.brand-mark .num { font-size: 8px; font-weight: 600; opacity: .8; }
+.brand-mark .sym { font-family: var(--sans); font-size: 19px; font-weight: 700; letter-spacing: -0.5px; }
+.brand-mark .nm { font-size: 6px; font-weight: 600; letter-spacing: .5px; opacity: .75; }
+.brand:hover .tile { fill: rgba(61, 255, 154, 0.18); }
 
 .nav ul { list-style: none; display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; }
 .nav ul a {
