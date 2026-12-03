@@ -125,4 +125,131 @@
       p.classList.add('in');
     });
   }));
+
+  /* ---------------- Interactive terminal ---------------- */
+  const out = $('.term-out');
+  const tbody = $('.term-body');
+  const form = $('.term-form');
+  const input = $('#term-input');
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Output is always built from text nodes: nothing typed is ever parsed as HTML.
+  const span = (text, cls) => { const s = document.createElement('span'); if (cls) s.className = cls; s.textContent = text; return s; };
+  const link = (text, href) => {
+    const a = document.createElement('a'); a.textContent = text; a.href = href;
+    if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  const write = (...parts) => {
+    parts.forEach((p) => out.append(typeof p === 'string' ? document.createTextNode(p) : p));
+    out.append('\n');
+    tbody.scrollTop = tbody.scrollHeight;
+  };
+  const promptLine = (cmd) => write(span('$ ', 'p'), cmd);
+  const goTo = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); };
+  const sections = ['about', 'experience', 'recognition', 'research', 'education', 'contact'];
+
+  const COMMANDS = {
+    help: () => {
+      write(span('Available commands:', 'm'));
+      [['whoami', 'who is behind this page'], ['experience', 'career timeline'], ['certs', 'certifications'],
+        ['awards', 'recognition & Halls of Fame'], ['research', 'publications & talks'], ['contact', 'get in touch'],
+        ['cd <section>', 'jump to a section'], ['ls', 'list sections'], ['clear', 'clear the screen']]
+        .forEach(([c, d]) => write('  ', span(c.padEnd(14), 'c'), span(d, 'm')));
+    },
+    whoami: () => {
+      write(span('Bertrand STIVALET', 'ok'));
+      write('Chief Information Security Officer @ MKS PAMP, Geneva, CH');
+      write(span('15+ years · CISO · ex-pentester · ex-NIST researcher · CISSP', 'm'));
+    },
+    experience: () => {
+      [['2026–now', 'CISO', 'MKS PAMP'], ['2023–2026', 'CISO', 'Hublot (LVMH)'], ['2018–2023', 'ICT Security Expert', 'ICRC'],
+        ['2016–2018', 'Security Engineer / Pentester', 'immunIT'], ['2011–2016', 'Security Engineer / Researcher', 'NIST']]
+        .forEach(([d, r, o], i) => write(span(d.padEnd(11), i ? 'm' : 'p'), r, span(` @ ${o}`, i ? 'm' : 'c')));
+    },
+    certs: () => write(span('[✓] ', 'p'), 'CISSP: Certified Information Systems Security Professional'),
+    awards: () => {
+      write(span('★ ', 'p'), 'IEEE ICST 2016 Best Paper Award (Tool Demo Track)');
+      ['United Nations', 'UN Women', 'European Broadcasting Union'].forEach((o) => write(span('■ ', 'p'), `${o}: Hall of Fame, responsible disclosure`));
+    },
+    research: () => { write('7 publications and 3 talks on SAST, test-suite generation and more.'); write(span('→ jumping to research…', 'm')); goTo('research'); },
+    contact: () => write('LinkedIn: ', link('linkedin.com/in/bertrandstivalet', 'https://www.linkedin.com/in/bertrandstivalet/')),
+    ls: () => write(...sections.map((s) => span(`${s}/  `, 'c'))),
+    cd: (arg) => {
+      const id = (arg || '').replace(/\/$/, '');
+      if (!id || id === '~') return write(span('already home.', 'm'));
+      if (sections.includes(id)) { write(span(`→ ${id}`, 'm')); goTo(id); }
+      else write(span(`cd: no such section: ${id.slice(0, 40)}`, 'w'));
+    },
+    clear: () => { out.textContent = ''; },
+    date: () => write(new Date().toLocaleString('en-GB', { timeZone: 'Europe/Zurich' }) + ' (Geneva)'),
+    sudo: () => write(span('visitor is not in the sudoers file. This incident will be reported.', 'w')),
+    rm: () => write(span('Permission denied. Least privilege works.', 'w')),
+    nmap: () => write(span('Scan detected. Nice try. Type ', 'w'), span('contact', 'c'), span(' instead.', 'w')),
+    exit: () => write(span('No escape, but there is LinkedIn: type ', 'm'), span('contact', 'c')),
+  };
+  COMMANDS.xp = COMMANDS.experience;
+  COMMANDS.hack = COMMANDS.nmap;
+  COMMANDS.about = () => goTo('about');
+
+  const history = [];
+  let hIdx = 0;
+  let busy = true; // until the intro has finished
+  const run = (raw) => {
+    const line = raw.trim();
+    promptLine(line);
+    if (!line) return;
+    history.push(line); hIdx = history.length;
+    const [cmd, ...args] = line.split(/\s+/);
+    const fn = COMMANDS[cmd.toLowerCase()];
+    if (fn) fn(args.join(' '));
+    else write(span(`command not found: ${cmd.slice(0, 40)}`, 'w'), span('. Type ', 'm'), span('help', 'c'));
+  };
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); input.value = ''; });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' && hIdx > 0) { hIdx--; input.value = history[hIdx]; e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ''; e.preventDefault(); }
+  });
+  tbody.addEventListener('click', () => { if (!form.hidden && !window.getSelection().toString()) input.focus({ preventScroll: true }); });
+
+  const typeCmd = async (cmd) => {
+    const p = span('', null);
+    const cur = span('', 'cursor');
+    out.append(span('$ ', 'p'), p, cur);
+    for (const ch of cmd) { p.textContent += ch; await sleep(reduced ? 0 : 40 + Math.random() * 50); }
+    await sleep(reduced ? 0 : 240);
+    cur.remove();
+    out.append('\n');
+  };
+
+  $$('.cmd').forEach((b) => b.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    await typeCmd(b.dataset.cmd);
+    const [c, ...a] = b.dataset.cmd.split(' ');
+    history.push(b.dataset.cmd); hIdx = history.length;
+    COMMANDS[c](a.join(' '));
+    busy = false;
+  }));
+
+  const intro = async () => {
+    await typeCmd('whoami');
+    COMMANDS.whoami();
+    await sleep(reduced ? 0 : 400);
+    await typeCmd('cat mindset.txt');
+    write(span('[✓] ', 'p'), 'Think like an attacker');
+    write(span('[✓] ', 'p'), 'Align security with business goals');
+    write(span('[✓] ', 'p'), 'People > technology');
+    write('');
+    write(span('Type ', 'm'), span('help', 'c'), span(' or pick a command. This terminal is interactive.', 'm'));
+    form.hidden = false;
+    busy = false;
+  };
+  const termObs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { termObs.disconnect(); intro(); } }, { threshold: 0.4 });
+  termObs.observe($('.terminal'));
+
+  /* ---------------- A note for the curious ---------------- */
+  console.log('%cCurious, are we?', 'color:#d52b1e;font:600 15px sans-serif');
+  console.log('%cNo trackers, no cookies, strict CSP. Responsible disclosure welcome via LinkedIn: https://www.linkedin.com/in/bertrandstivalet/', 'color:#6b6b72;font:12px sans-serif');
 })();
