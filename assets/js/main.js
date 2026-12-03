@@ -1,4 +1,4 @@
-/* Bertrand Stivalet: site interactions. No dependencies, no network calls. */
+/* Bertrand STIVALET: site interactions. No dependencies, no network calls. */
 (() => {
   'use strict';
 
@@ -228,7 +228,7 @@
         .forEach(([c, d]) => write('  ', span(c.padEnd(14), 'c'), span(d, 'm')));
     },
     whoami: () => {
-      write(span('Bertrand Stivalet', 'ok'));
+      write(span('Bertrand STIVALET', 'ok'));
       write('Chief Information Security Officer @ MKS PAMP · Geneva, CH');
       write(span('15+ years · CISO · ex-pentester · ex-NIST researcher · CISSP', 'm'));
     },
